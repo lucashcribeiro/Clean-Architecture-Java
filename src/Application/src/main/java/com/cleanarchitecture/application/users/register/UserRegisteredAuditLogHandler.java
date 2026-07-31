@@ -5,7 +5,7 @@ import com.cleanarchitecture.sharedkernel.DomainEventHandler;
 import org.springframework.stereotype.Component;
 
 @Component
-final class UserRegisteredDomainEventHandler implements DomainEventHandler<UserRegisteredDomainEvent> {
+final class UserRegisteredAuditLogHandler implements DomainEventHandler<UserRegisteredDomainEvent> {
 
     @Override
     public void handle(UserRegisteredDomainEvent domainEvent) {
