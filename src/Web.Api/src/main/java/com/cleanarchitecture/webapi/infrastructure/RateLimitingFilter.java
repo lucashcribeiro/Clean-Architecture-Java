@@ -1,5 +1,7 @@
 package com.cleanarchitecture.webapi.infrastructure;
 
+import com.github.benmanes.caffeine.cache.Cache;
+import com.github.benmanes.caffeine.cache.Caffeine;
 import io.github.bucket4j.Bandwidth;
 import io.github.bucket4j.Bucket;
 import jakarta.servlet.FilterChain;
@@ -14,9 +16,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 import java.time.Duration;
-import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Global per-client rate limiting with a stricter policy for authentication
@@ -33,8 +33,8 @@ class RateLimitingFilter extends OncePerRequestFilter {
     private final Duration globalWindow;
     private final long authPermitLimit;
     private final Duration authWindow;
-    private final Map<String, Bucket> globalBuckets = new ConcurrentHashMap<>();
-    private final Map<String, Bucket> authBuckets = new ConcurrentHashMap<>();
+    private final Cache<String, Bucket> globalBuckets;
+    private final Cache<String, Bucket> authBuckets;
 
     RateLimitingFilter(
             @Value("${rate-limiting.global.permit-limit:100}") long globalPermitLimit,
@@ -45,6 +45,8 @@ class RateLimitingFilter extends OncePerRequestFilter {
         this.globalWindow = Duration.ofSeconds(globalWindowSeconds);
         this.authPermitLimit = authPermitLimit;
         this.authWindow = Duration.ofSeconds(authWindowSeconds);
+        this.globalBuckets = newBucketCache(this.globalWindow);
+        this.authBuckets = newBucketCache(this.authWindow);
     }
 
     @Override
@@ -53,7 +55,7 @@ class RateLimitingFilter extends OncePerRequestFilter {
             HttpServletResponse response,
             FilterChain filterChain) throws ServletException, IOException {
         String clientKey = getPartitionKey(request);
-        Bucket globalBucket = globalBuckets.computeIfAbsent(
+        Bucket globalBucket = globalBuckets.get(
             clientKey, key -> newBucket(globalPermitLimit, globalWindow));
 
         if (!globalBucket.tryConsume(1)) {
@@ -62,7 +64,7 @@ class RateLimitingFilter extends OncePerRequestFilter {
         }
 
         if (AUTH_PATHS.contains(request.getRequestURI())) {
-            Bucket authBucket = authBuckets.computeIfAbsent(
+            Bucket authBucket = authBuckets.get(
                 clientKey, key -> newBucket(authPermitLimit, authWindow));
             if (!authBucket.tryConsume(1)) {
                 reject(response);
@@ -97,6 +99,16 @@ class RateLimitingFilter extends OncePerRequestFilter {
                 .capacity(permitLimit)
                 .refillIntervally(permitLimit, window)
                 .build())
+            .build();
+    }
+
+    private static Cache<String, Bucket> newBucketCache(Duration window) {
+        // A bucket idle for a full window refills to capacity anyway, so
+        // expiring after two windows never grants extra permits; maximumSize
+        // caps memory when clients flood the filter with distinct keys.
+        return Caffeine.newBuilder()
+            .expireAfterAccess(window.multipliedBy(2))
+            .maximumSize(100_000)
             .build();
     }
 }
