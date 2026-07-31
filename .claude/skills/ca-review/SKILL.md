@@ -28,7 +28,7 @@ Review the given scope (default: `git diff` + untracked files) against this temp
 ### Error handling
 
 - Expected failures return `Result`/`Result<Void>` — no exceptions for control flow, no try/catch around business rules.
-- Errors come from static `{Entity}Errors` factories with `"{Feature}.{Reason}"` codes and the semantically correct type (`notFound`/`conflict`/`problem`/`failure`). Preserve the reference behavior of `UserErrors.unauthorized()` as a failure.
+- Errors come from static `{Entity}Errors` factories with `"{Feature}.{Reason}"` codes and the semantically correct type (`notFound`/`conflict`/`problem`/`failure`). `UserErrors.unauthorized()` is intentionally a `failure` (500), not 401/403.
 - Endpoints translate failures only via `result.match(..., ApiResults::problem)` — no hand-rolled error responses.
 
 ### Validation & security

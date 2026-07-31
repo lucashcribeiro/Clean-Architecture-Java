@@ -6,7 +6,7 @@ argument-hint: <entity description, e.g. "Project with a name, owner, and list o
 
 # Add a Domain Entity
 
-Create a new entity and wire it through every layer, following the `TodoItem` pattern. The domain stays framework-free: persistence mapping lives in Infrastructure's `orm.xml` (the Java equivalent of EF Core's `IEntityTypeConfiguration`).
+Create a new entity and wire it through every layer, following the `TodoItem` pattern. The domain stays framework-free: persistence mapping lives in Infrastructure's `orm.xml`.
 
 ## Files to create/modify
 
@@ -60,8 +60,8 @@ public final class ProjectErrors {
 }
 ```
 
-Codes follow the .NET error catalog, such as `"TodoItems.NotFound"` and
-`"Users.NotFound"`. Pick the factory by semantics:
+Codes follow the `"{FeaturePlural}.{Reason}"` pattern, such as `"TodoItems.NotFound"`
+and `"Users.NotFound"`. Pick the factory by semantics:
 `Error.notFound` (404), `Error.conflict` (409), `Error.problem` (400), or
 `Error.failure` (500). Authentication failures without a token are handled by
 Spring Security and return 401.

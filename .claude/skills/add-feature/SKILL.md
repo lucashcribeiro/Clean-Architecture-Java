@@ -6,7 +6,7 @@ argument-hint: <feature description, e.g. "archive a todo item" or "get todos du
 
 # Add a Feature (Vertical Slice)
 
-Scaffold a full use case following this template's conventions: an application-layer use case with a custom command/query handler, a REST controller in web-api, and tests. No MediatR-style bus — this codebase uses its own `Command`/`Query` interfaces with Spring-discovered handlers and aspect-based decorators.
+Scaffold a full use case following this template's conventions: an application-layer use case with a custom command/query handler, a REST controller in web-api, and tests. There is no message bus — this codebase uses its own `Command`/`Query` interfaces with Spring-discovered handlers and aspect-based decorators.
 
 ## Workflow
 
@@ -24,7 +24,7 @@ Scaffold a full use case following this template's conventions: an application-l
 - **No manual DI registration.** Handlers are discovered by component scanning; validation and logging decorators (`ValidationAspect`, `LoggingAspect`) wrap them automatically through their interfaces (JDK dynamic proxies — never remove the interface).
 - **Return `Result`/`Result<T>`, never throw** for expected failures. Errors come from static factory methods on `{Entity}Errors` in the domain module with codes like `"TodoItems.NotFound"`.
 - **Validation lives on the command record** as Jakarta Validation annotations
-  (`@NotEmptyUuid` for .NET `Guid.NotEmpty`, `@TodayOrFuture` for due dates,
+  (`@NotEmptyUuid` for required ids, `@TodayOrFuture` for due dates,
   `@NotBlank`, `@Size`, ...). It runs automatically via `ValidationAspect` — the
   handler never validates input shape itself. Queries are not validated.
 - **Data access via repository ports** in `application.abstractions.data` — never `spring-data`, `jakarta.persistence`, or Infrastructure types inside application (ArchUnit enforces this).

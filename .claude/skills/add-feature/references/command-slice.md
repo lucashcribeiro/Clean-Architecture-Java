@@ -107,7 +107,7 @@ public static Error alreadyArchived(UUID todoItemId) {
 
 Error type → HTTP status (via `ApiResults.problem`): `notFound` → 404,
 `conflict` → 409, `problem`/validation → 400, `failure` → 500.
-`UserErrors.unauthorized()` intentionally is a failure to match the .NET reference;
+`UserErrors.unauthorized()` is intentionally a `failure` (500), not 401/403;
 missing/invalid authentication is handled by Spring Security as 401.
 
 Domain event, one file each in `src/Domain/src/main/java/.../domain/{feature}/`:
