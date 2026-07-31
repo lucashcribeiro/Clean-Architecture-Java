@@ -15,6 +15,9 @@ spring:
     hibernate:
       ddl-auto: validate
     open-in-view: false
+    properties:
+      hibernate:
+        default_batch_fetch_size: 16
 
 server:
   port: ${SERVER_PORT:8080}
