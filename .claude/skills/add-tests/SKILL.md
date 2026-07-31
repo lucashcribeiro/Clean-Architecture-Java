@@ -15,7 +15,7 @@ Backfill the three test types this template expects for every slice. Read the ta
 3. **Write handler unit tests** — one test per failure path plus one happy path asserting mutated state and raised domain events (and cache eviction where applicable).
 4. **Write validation tests** (commands only) — one failing test per constraint plus one fully-valid command.
 5. **Write integration tests** — happy path over real HTTP with state asserted via a follow-up GET; error translation (404/409/400/500) where the handler has failure paths; 401 without a token if the route family is new.
-6. **Run** `./mvnw verify` (Docker must be running for the integration tests) and fix failures before finishing.
+6. **Run** `./mvnw verify` (Docker must be running for the integration tests) and fix failures before finishing. Checkstyle also lints test sources and SpotBugs runs at `verify` — a style finding in a test breaks the build just like a failing assertion.
 
 ## Conventions
 

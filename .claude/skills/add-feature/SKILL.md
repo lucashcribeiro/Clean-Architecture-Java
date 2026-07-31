@@ -15,7 +15,7 @@ Scaffold a full use case following this template's conventions: an application-l
 3. **Create the application slice** in `src/Application/src/main/java/.../application/{feature}/{usecase}/` — command/query record, handler, response record (queries only). Templates: [references/command-slice.md](references/command-slice.md) and [references/query-slice.md](references/query-slice.md).
 4. **Create the endpoint** in `src/Web.Api/src/main/java/.../webapi/endpoints/{feature}/{UseCase}Endpoint.java`. Template: [references/endpoint.md](references/endpoint.md).
 5. **Write tests** — handler unit tests, validation tests, and an integration test. Templates: [references/tests.md](references/tests.md).
-6. **Verify:** `./mvnw verify` (Docker must be running for integration tests). All modules must pass, including `tests/ArchitectureTests` (ArchUnit layer rules).
+6. **Verify:** `./mvnw verify` (Docker must be running for integration tests). All modules must pass, including `tests/ArchitectureTests` (ArchUnit layer rules). `verify` also runs Checkstyle and SpotBugs with fail-on-violation — style/bug findings break the build and are reported with file/line in the console.
 
 ## Non-negotiable conventions
 

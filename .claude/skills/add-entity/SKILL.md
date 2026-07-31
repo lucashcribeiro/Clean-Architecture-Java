@@ -125,5 +125,5 @@ Migration names are `V{n}__snake_case_description.sql`. Columns snake_case; `Ins
 ## Rules
 
 - The domain module references only shared-kernel — no JPA, no Spring, no application types. Persistence concerns (tables, columns, relationships) live exclusively in `orm.xml` + the migration.
-- Run `./mvnw verify` when done — ArchUnit enforces the layer rules and the integration tests validate the schema against the real PostgreSQL.
+- Run `./mvnw verify` when done — ArchUnit enforces the layer rules and the integration tests validate the schema against the real PostgreSQL. The build also fails on Checkstyle (phase `validate`) and SpotBugs (phase `verify`) findings — read the file/line in the console (or `target/checkstyle-result.xml` / `target/spotbugsXml.xml`) and fix the code, never the rule.
 - If the user also wants use cases for the entity, continue with the `add-feature` skill.
