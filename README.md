@@ -1,7 +1,8 @@
 # Clean Architecture Template — Java
 
-Versão Java do projeto de referência em .NET, mantendo as mesmas camadas, casos de uso,
-rotas e regras de negócio sem acoplar o domínio ao Spring ou ao JPA.
+Template de Clean Architecture para Java 25 e Spring Boot, com domínio livre de
+frameworks, casos de uso em vertical slices, segurança JWT, observabilidade e
+suíte completa de testes. Pensado para servir de base a novos serviços.
 
 ## Stack adotada
 
@@ -10,7 +11,7 @@ rotas e regras de negócio sem acoplar o domínio ao Spring ou ao JPA.
 | Java | 25 LTS | LTS atual, com suporte de longo prazo |
 | Spring Boot | 4.1.0 | Linha estável atual, compatível com Java 25 |
 | Maven | 3.9.16 | Fixado pelo Maven Wrapper; não precisa ser instalado |
-| PostgreSQL | 17 | Mesmo banco relacional usado pelo modelo |
+| PostgreSQL | 17 | Banco relacional principal do template |
 | Testcontainers | 2.0.5 | PostgreSQL real nos testes de integração |
 
 Spring Boot não substitui Java nem Maven: Java é a plataforma, Maven compila/testa o
@@ -51,10 +52,10 @@ Compile e execute o JAR:
 java -jar src/Web.Api/target/web-api-1.0.0-exec.jar --spring.profiles.active=dev
 ```
 
-A API local ficará em http://localhost:8080. O profile `dev` espelha o
-`appsettings.Development.json` da referência: liga Flyway, Swagger e os defaults de
-desenvolvimento (segredo JWT, banco local). Sem profile, a aplicação exige
-configuração explícita e falha rápido, como o `appsettings.json` base do .NET.
+A API local ficará em http://localhost:8080. O profile `dev` liga Flyway, Swagger e
+os defaults de desenvolvimento (segredo JWT, banco local). Sem profile, a aplicação
+exige configuração explícita e falha rápido — nenhum segredo tem fallback fora do
+ambiente de desenvolvimento.
 
 ## Build, testes e qualidade
 
@@ -72,7 +73,7 @@ Verificação completa, com Docker ativo:
 
 `verify` executa compilação com warnings tratados como erro, Checkstyle, SpotBugs,
 testes unitários, regras ArchUnit, testes HTTP com Testcontainers e relatórios JaCoCo.
-O CI usa o mesmo comando e o mesmo Maven Wrapper.
+O CI usa o mesmo comando e o mesmo Maven Wrapper, em pushes e pull requests.
 
 ## Estrutura
 
@@ -101,11 +102,13 @@ Web.Api -> Infrastructure -> Application -> Domain -> SharedKernel
 ```
 
 `Application` também usa diretamente `SharedKernel`. `Domain` não conhece Spring,
-JPA, banco de dados ou camada Web. Maven e ArchUnit impedem dependências ilegais.
+JPA, banco de dados ou camada Web — o mapeamento de persistência vive em
+`src/Infrastructure/src/main/resources/META-INF/orm.xml`. Maven e ArchUnit impedem
+dependências ilegais.
 
-O `src` repetido é intencional. Por exemplo, `src/Domain` é o módulo equivalente ao
-projeto `Domain` do .NET, enquanto `src/Domain/src/main/java` é o source set padrão
-interno do Maven. Preservar esse padrão mantém compatibilidade com IDEs e plugins.
+O `src` repetido é intencional: `src/Domain` é o módulo Maven da camada de domínio,
+enquanto `src/Domain/src/main/java` é o source set padrão interno do Maven.
+Preservar esse padrão mantém compatibilidade com IDEs e plugins.
 
 ## Contrato HTTP
 
@@ -124,7 +127,7 @@ interno do Maven. Preservar esse padrão mantém compatibilidade com IDEs e plug
 | DELETE | `/todos/{id}` | JWT | `204` |
 | GET | `/health` | pública | estado da aplicação e do banco |
 
-A prioridade recebida em `POST /todos` segue os mesmos valores numéricos do .NET:
+A prioridade recebida em `POST /todos` é numérica:
 `0 Normal`, `1 Low`, `2 Medium`, `3 High`, `4 Top`.
 
 Falhas de domínio são entregues como RFC 7807 `ProblemDetail`. O header
@@ -145,12 +148,6 @@ As principais variáveis são:
 Os defaults de desenvolvimento (JWT, banco) existem apenas no profile `dev`
 (`application-dev.yml`). Fora dele não há fallback: configure as variáveis acima em
 qualquer ambiente compartilhado ou produtivo.
-
-## Paridade com o .NET
-
-A correspondência entre camadas, recursos, contratos e tecnologias está documentada
-em [PARITY.md](PARITY.md). O projeto .NET é apenas a referência e não é alterado por
-esta implementação.
 
 ## Skills de desenvolvimento
 

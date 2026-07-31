@@ -1,8 +1,7 @@
 # Clean Architecture Template (Java)
 
 Java 25 LTS + Spring Boot 4.1.0 multi-module project. Maven is pinned by the
-wrapper at 3.9.16. `../clean-architecture .net` is the read-only contract and
-architecture reference; never edit it from this repository.
+wrapper at 3.9.16.
 
 ## Build and test
 
@@ -38,5 +37,4 @@ expected failures. Errors come from `{Entity}Errors`; commands raise domain even
 ownership uses `UserContext`; cached reads have matching invalidation. Every slice
 has unit, validation and HTTP integration coverage.
 
-The exact API and feature correspondence with .NET is recorded in `PARITY.md`.
 Reusable implementation instructions live in `.claude/skills/`.
