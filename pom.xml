@@ -12,6 +12,12 @@
   <name>Clean Architecture Template (Java)</name>
   <description>A pragmatic Clean Architecture starter for Java 25 LTS + Spring Boot 4.1</description>
 
+  <developers>
+    <developer>
+      <name>LucasClaro</name>
+    </developer>
+  </developers>
+
   <modules>
     <module>src/SharedKernel</module>
     <module>src/Domain</module>

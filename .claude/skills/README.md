@@ -40,3 +40,7 @@ Claude will create the command, the handler (with ownership check, domain event,
 ## Customizing
 
 Each skill is a plain Markdown file (`SKILL.md`, plus templates under `references/`). Renamed your packages, prefer a different test stack? Edit the templates once and every future feature follows suit. The skills are the executable version of your team's conventions doc.
+
+---
+
+Skill pack criado por **LucasClaro**.

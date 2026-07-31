@@ -153,3 +153,7 @@ qualquer ambiente compartilhado ou produtivo.
 
 As convenções executáveis para adicionar entidades, features e testes ou revisar a
 arquitetura ficam em [.claude/skills/](.claude/skills/).
+
+## Autor
+
+Criado e mantido por **LucasClaro**.
