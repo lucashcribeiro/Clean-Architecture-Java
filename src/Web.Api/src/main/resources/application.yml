@@ -1,0 +1,65 @@
+spring:
+  application:
+    name: clean-architecture
+  autoconfigure:
+    exclude: org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration
+  aop:
+    proxy-target-class: false
+  datasource:
+    url: ${DATABASE_URL:}
+    username: ${DATABASE_USERNAME:}
+    password: ${DATABASE_PASSWORD:}
+  flyway:
+    enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+server:
+  port: ${SERVER_PORT:8080}
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+jwt:
+  secret: ${JWT_SECRET:}
+  issuer: ${JWT_ISSUER:}
+  audience: ${JWT_AUDIENCE:}
+  expiration-in-minutes: ${JWT_EXPIRATION_IN_MINUTES:0}
+
+rate-limiting:
+  global:
+    permit-limit: ${RATE_LIMIT_GLOBAL_PERMIT_LIMIT:100}
+    window-in-seconds: ${RATE_LIMIT_GLOBAL_WINDOW_SECONDS:60}
+  authentication:
+    permit-limit: ${RATE_LIMIT_AUTH_PERMIT_LIMIT:10}
+    window-in-seconds: ${RATE_LIMIT_AUTH_WINDOW_SECONDS:60}
+
+management:
+  endpoints:
+    web:
+      base-path: /
+      exposure:
+        include: health
+      path-mapping:
+        health: health
+  endpoint:
+    health:
+      show-details: always
+  tracing:
+    sampling:
+      probability: ${OTEL_TRACES_SAMPLER_ARG:1.0}
+  opentelemetry:
+    resource-attributes:
+      service.name: ${OTEL_SERVICE_NAME:Web.Api}
+
+logging:
+  structured:
+    format:
+      console: ecs
+  level:
+    com.cleanarchitecture: INFO

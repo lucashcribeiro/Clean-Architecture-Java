@@ -1,0 +1,17 @@
+target/
+
+### IDE ###
+.idea/
+*.iml
+.vscode/*
+!.vscode/settings.json
+*.swp
+
+### OS ###
+.DS_Store
+
+### Logs ###
+*.log
+
+### Containers ###
+.containers/

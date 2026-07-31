@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://postgres:5432/clean-architecture}
+    username: ${DATABASE_USERNAME:postgres}
+    password: ${DATABASE_PASSWORD:postgres}
+  flyway:
+    enabled: true
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+jwt:
+  secret: ${JWT_SECRET:super-duper-secret-value-that-should-be-in-user-secrets}
+  issuer: ${JWT_ISSUER:clean-architecture}
+  audience: ${JWT_AUDIENCE:developers}
+  expiration-in-minutes: ${JWT_EXPIRATION_IN_MINUTES:60}
