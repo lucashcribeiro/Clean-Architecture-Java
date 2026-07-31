@@ -130,5 +130,14 @@ Divergências conhecidas, mantidas de propósito e conferidas contra a referênc
   `ResultTests`), `SystemIntegrationTest` (health + `Correlation-Id`) e cenários
   extras de validação/integração. Todos os cenários da referência existem; os extras
   pinam contratos reais do port.
+- **CI com gatilho `pull_request`**: a referência dispara apenas em `push` para
+  `main`; o Java também valida PRs. Mesmo comando de build (`./mvnw -B verify`).
+- **Buckets de rate limit expiráveis**: a referência mantém as partições do
+  limiter sem expiração; o Java expira buckets ociosos (2× a janela) e limita o
+  total (100k) via Caffeine. Mesmo contrato HTTP (429) — apenas higiene de
+  memória, pinada por `RateLimitingIntegrationTest`.
+- **`hibernate.default_batch_fetch_size: 16`**: evita N+1 na coleção `labels`
+  de `GET /todos`; a referência resolve o mesmo caso projetando via LINQ numa
+  única query. Sem efeito no contrato.
 
 Última conferência de paridade: 31 de julho de 2026.
