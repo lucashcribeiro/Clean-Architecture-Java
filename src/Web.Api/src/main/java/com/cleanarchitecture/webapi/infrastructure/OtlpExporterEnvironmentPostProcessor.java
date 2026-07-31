@@ -7,10 +7,6 @@ import org.springframework.core.env.MapPropertySource;
 
 import java.util.Map;
 
-/**
- * Exports to an OTLP-compatible backend only when an endpoint is configured via
- * the standard OTEL_EXPORTER_OTLP_ENDPOINT variable.
- */
 public final class OtlpExporterEnvironmentPostProcessor implements EnvironmentPostProcessor {
 
     @Override

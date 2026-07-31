@@ -14,10 +14,6 @@ import org.springframework.http.ResponseEntity;
 
 import java.util.UUID;
 
-/**
- * Runs the real API against a Testcontainers PostgreSQL over real HTTP.
- * Rate limits are raised so tests never hit 429.
- */
 @SpringBootTest(
     classes = WebApiApplication.class,
     webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,

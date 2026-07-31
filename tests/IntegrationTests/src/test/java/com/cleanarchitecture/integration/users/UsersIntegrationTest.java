@@ -142,7 +142,6 @@ class UsersIntegrationTest extends BaseIntegrationTest {
         assertThat(refreshResponse.getStatusCode()).isEqualTo(HttpStatus.OK);
         assertThat(refreshResponse.getBody().refreshToken()).isNotEqualTo(originalRefreshToken);
 
-        // The used refresh token was rotated and must no longer work.
         ResponseEntity<String> reuseResponse = httpClient.postForEntity(
             "/users/refresh-token",
             Map.of("refreshToken", originalRefreshToken),

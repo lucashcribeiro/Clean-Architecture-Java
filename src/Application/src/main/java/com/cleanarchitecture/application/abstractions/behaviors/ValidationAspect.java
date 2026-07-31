@@ -19,10 +19,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * Validates every command (Jakarta Bean Validation constraints declared on the
- * command record) before the handler runs. Commands only — queries are not validated.
- */
 @Aspect
 @Order(2)
 @Component

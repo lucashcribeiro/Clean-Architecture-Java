@@ -18,10 +18,6 @@ import java.io.IOException;
 import java.time.Duration;
 import java.util.Set;
 
-/**
- * Global per-client rate limiting with a stricter policy for authentication
- * endpoints. Limits are configurable (see application.yml).
- */
 @Component
 @Order(Ordered.LOWEST_PRECEDENCE)
 class RateLimitingFilter extends OncePerRequestFilter {

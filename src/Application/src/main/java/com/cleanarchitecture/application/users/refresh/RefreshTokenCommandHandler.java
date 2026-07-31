@@ -48,7 +48,6 @@ final class RefreshTokenCommandHandler implements CommandHandler<RefreshTokenCom
         String accessToken = tokenProvider.create(refreshToken.getUser());
         String newRefreshToken = tokenProvider.generateRefreshToken();
 
-        // Token rotation: the used refresh token is replaced by a fresh one.
         refreshToken.setToken(newRefreshToken);
         refreshToken.setExpiresOnUtc(now.plus(Duration.ofDays(REFRESH_TOKEN_EXPIRATION_IN_DAYS)));
 

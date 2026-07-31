@@ -19,10 +19,6 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/**
- * One class covers the constraints of every command in the feature.
- * The same Jakarta Validator runs automatically via ValidationAspect at runtime.
- */
 class TodoValidatorsTests {
 
     private static final Validator validator =

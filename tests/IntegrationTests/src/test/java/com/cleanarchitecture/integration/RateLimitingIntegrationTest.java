@@ -12,11 +12,6 @@ import org.springframework.http.ResponseEntity;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/**
- * Pins the 429 contract of the authentication rate-limit policy with a low
- * permit limit; the shared BaseIntegrationTest context raises the limits and
- * can never exercise this path.
- */
 @SpringBootTest(
     classes = WebApiApplication.class,
     webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,

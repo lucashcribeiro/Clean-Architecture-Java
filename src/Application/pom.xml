@@ -28,8 +28,6 @@
       <groupId>com.cleanarchitecture</groupId>
       <artifactId>shared-kernel</artifactId>
     </dependency>
-
-    <!-- DI container + transactions + AOP-based decorators (no web, no persistence) -->
     <dependency>
       <groupId>org.springframework</groupId>
       <artifactId>spring-context</artifactId>
@@ -42,8 +40,6 @@
       <groupId>org.aspectj</groupId>
       <artifactId>aspectjweaver</artifactId>
     </dependency>
-
-    <!-- Command validation contract (Jakarta Bean Validation) -->
     <dependency>
       <groupId>jakarta.validation</groupId>
       <artifactId>jakarta.validation-api</artifactId>

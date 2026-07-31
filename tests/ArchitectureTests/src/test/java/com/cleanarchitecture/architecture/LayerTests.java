@@ -9,10 +9,6 @@ import org.junit.jupiter.api.Test;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 
-/**
- * Enforces the Clean Architecture dependency rule: all dependencies point inward.
- * A violation here fails the build - fix the dependency, never the test.
- */
 class LayerTests {
 
     private static final String SHARED_KERNEL = "com.cleanarchitecture.sharedkernel..";

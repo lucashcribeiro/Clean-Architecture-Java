@@ -9,6 +9,5 @@ final class UserRegisteredDomainEventHandler implements DomainEventHandler<UserR
 
     @Override
     public void handle(UserRegisteredDomainEvent domainEvent) {
-        // TODO: Send an email verification link, etc.
     }
 }

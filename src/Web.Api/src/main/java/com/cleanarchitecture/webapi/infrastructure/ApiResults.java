@@ -9,10 +9,6 @@ import org.springframework.http.ResponseEntity;
 import java.net.URI;
 import java.util.Map;
 
-/**
- * Translates a domain {@link Error} into an RFC 7807 ProblemDetail response.
- * The single place where error types map to HTTP status codes.
- */
 public final class ApiResults {
 
     private ApiResults() {
