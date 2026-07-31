@@ -101,7 +101,7 @@ Relationships are id-based — entities hold foreign-key ids (`ownerId`), not ob
 
 5. **Repository port + adapter**:
    - Port in `src/Application/src/main/java/.../application/abstractions/data/{Entity}Repository.java` — only the methods use cases need (`findByIdAndOwnerId`, `save`, `delete`, ...).
-   - Spring Data interface + adapter in `src/Infrastructure/src/main/java/.../infrastructure/{feature}/` following `TodoItemJpaRepository` + `TodoItemRepositoryAdapter`. The adapter's `save`/`delete` must call `domainEventsDispatcher.dispatchAndClear(entity)`.
+   - Spring Data interface + adapter in `src/Infrastructure/src/main/java/.../infrastructure/{feature}/` following `TodoItemJpaRepository` + `TodoItemRepositoryAdapter`. The adapter's `save`/`delete` must extract the entity's domain events (`getDomainEvents()` + `clearDomainEvents()`) and hand them to `DomainEventsDispatcher.dispatch(...)` after the transaction commits — copy the `publishDomainEventsAfterCommit` pattern from `TodoItemRepositoryAdapter`.
 
 6. **Flyway migration** — next version number in `src/Infrastructure/src/main/resources/db/migration/`:
 
