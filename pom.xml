@@ -41,7 +41,7 @@
     <archunit.version>1.4.2</archunit.version>
     <mockito.version>5.23.0</mockito.version>
     <jacoco.version>0.8.15</jacoco.version>
-    <spotbugs-maven-plugin.version>4.10.3.0</spotbugs-maven-plugin.version>
+    <spotbugs-maven-plugin.version>4.10.4.0</spotbugs-maven-plugin.version>
     <sonar-maven-plugin.version>5.7.0.6970</sonar-maven-plugin.version>
     <sonar.coverage.jacoco.xmlReportPaths>
       ${maven.multiModuleProjectDirectory}/tests/Application.UnitTests/target/site/jacoco-aggregate/jacoco.xml,${maven.multiModuleProjectDirectory}/tests/IntegrationTests/target/site/jacoco-aggregate/jacoco.xml
